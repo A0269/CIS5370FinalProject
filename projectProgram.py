@@ -27,10 +27,14 @@ Hawaii Medical Service Association is an insurance company
 healthIncidents = healthIncidents[~healthIncidents["victim"].isin(excludedVictims)]
 
 #sha256 hashing of incidents
-healthIncidents["sha256"] = healthIncidents["uuid"].apply(lambda x: hashlib.sha256(x.encode()).hexdigest())
+def getHash(x):
+    return hashlib.sha256(x.encode()).hexdigest()
+healthIncidents["sha256"] = healthIncidents["uuid"].apply(getHash)
 
 #picking the first 6 of each year
-healthIncidents = healthIncidents.groupby(healthIncidents["incident-date"].dt.year,group_keys=False).apply(lambda group: group.sort_values("sha256"))
+def sortHash(group):
+    return group.sort_values("sha256")
+healthIncidents = healthIncidents.groupby(healthIncidents["incident-date"].dt.year,group_keys=False).apply(sortHash)
 selectedHealthIncidents = healthIncidents.groupby(healthIncidents["incident-date"].dt.year).head(6)
 
 #sending the selected incidents to another .csv file
