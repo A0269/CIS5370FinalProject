@@ -13,7 +13,7 @@ healthIncidents["incident-date"] = panda.to_datetime(healthIncidents["incident-d
 healthIncidents = healthIncidents[(healthIncidents["incident-date"].dt.year >= 2020) & (healthIncidents["incident-date"].dt.year <= 2023)]
 
 #excluding victims that do not fit the given parameters
-excludedVictims = ["Dr Reddy's Laboratories", "Varian Medical Systems", "TransForm Shared Service Organization", "Hawaii Medical Service Association"]
+excludedVictims = ["Dr Reddy's Laboratories", "Varian Medical Systems", "TransForm Shared Service Organization", "Hawaii Medical Service Association", "Immanuel Medical Center", "Tallahassee Memorial Healthcare", "Austin-Travis County EMS", "Harvard Eye Associates", "Geisinger", "Siegfried", "Medibank"]
 
 '''
 reason for each excluded victim
@@ -22,6 +22,13 @@ Dr Reddy's Laboratories is a pharmacutical company
 Varian Medical Systems is a medical technology company
 TransForm Shared Service Organization is an IT company that specializes in medical spaces
 Hawaii Medical Service Association is an insurance company
+Immanuel Medical Center unconfirmed if ransomware
+Tallahassee Memorial Healthcare unconfirmed if ransomware
+Austin-Travis County EMS supply chain hacked
+Harvard Eye Associates supply chain hacked
+Geisinger supply chain hacked
+Siegfried is a pharmacutical company
+Medibank is an insurance company
 '''
 
 healthIncidents = healthIncidents[~healthIncidents["victim"].isin(excludedVictims)]
@@ -40,6 +47,4 @@ selectedHealthIncidents = healthIncidents.groupby(healthIncidents["incident-date
 #sending the selected incidents to another .csv file
 selectedHealthIncidents.to_csv("selectedHealthIncidents.csv", index=False)
 
-#temp print chekcing
-#print(selectedHealthIncidents["incident-date"].dt.year.value_counts().sort_index())
 print(selectedHealthIncidents)
